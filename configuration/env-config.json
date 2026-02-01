@@ -1,0 +1,13 @@
+{
+  "environment":
+  {
+    "test":
+    {
+      "url": "https://duckduckgo.com"
+    },
+    "pre-prod":
+    {
+      "url": "https://duckduckgo.com"
+    }
+  }
+}
