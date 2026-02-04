@@ -6,7 +6,7 @@
   "scripts": {
     "test": "docker run -it --rm --ipc=host -e NODE_ENV=${ENVIRONMENT} -w /web-app-test -v $(pwd):/web-app-test mcr.microsoft.com/playwright:v1.41.1-jammy bash -c 'npm install && npx playwright test'",
     "report": "npx playwright show-report",
-    "test:high": "npx playwright test --grep 'High'"
+    "test:high": "npx playwright test --grep 'High' --reporter = junit --project = Chrome" 
   },
   "keywords": [],
   "author": "",
