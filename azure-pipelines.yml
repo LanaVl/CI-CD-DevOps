@@ -34,7 +34,8 @@ jobs:
       displayName: "Run another Playwright test"
       env: 
         CI: true
- #       ENV: $(ENVIRONMENT)
+        ENV: QA
+ #       ENV: $(ENVIRONMENT) 
 
     - task: PublishPipelineArtifact@1
       displayName: "Publish Pipeline Artifact"
