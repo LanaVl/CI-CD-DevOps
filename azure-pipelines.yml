@@ -9,8 +9,8 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
-# variables:
-# - group: SvitlanaVolkova_VG
+variables:
+ - group: SvitlanaVolkova_VG
 
 jobs:
 - job: 'RunTests'
@@ -28,14 +28,17 @@ jobs:
         script: npm ci
     - script: npx playwright install
       displayName: "Install Playwright"
- #   - script: npm run test:main
- #     displayName: "Run Playwright test"
+
+    - script: |
+        echo "ENV=$ENV"
+        echo "ENVIRONMENT=${ENVIRONMENT}"
+
     - script: npm run test:high
-      displayName: "Run another Playwright test"
+      displayName: 'Run another Playwright test'
       env: 
         CI: true
-        ENV: QA
- #       ENV: $(ENVIRONMENT) 
+        ENV: $(ENVIRONMENT) 
+        PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-report/test-results.xml'
 
     - task: PublishPipelineArtifact@1
       displayName: "Publish Pipeline Artifact"
