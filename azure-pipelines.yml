@@ -29,7 +29,9 @@ jobs:
     - script: npx playwright install
       displayName: "Install Playwright"
     - script: npm run test:main
-      displayName: "Run Playwright tests"
+      displayName: "Run Playwright test"
+    - script: npm run test:high
+      displayName: "Run another Playwright test"
       env: 
         CI: true
         ENV: $(ENVIRONMENT)
