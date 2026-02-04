@@ -1,0 +1,70 @@
+# name: $(BuildName)_$(Date:yyyyMMdd)$(Rev:.r)
+
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+  
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+- group: SvitlanaVolkova_VG
+
+#   displayName: 'Build' 
+jobs:
+- job: 'RunTests'
+  displayName: 'Run all tests and publish results to the Tests tab'
+  steps: 
+    - task: NodeTool@0
+      displayName: "Install Node"
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '18.x'
+
+    - task: CmdLine@2
+      displayName: 'Install dependencies'
+      inputs:
+        script: npm ci
+    - script: npx playwright install
+      displayName: "Install Playwright"
+    - script: npm run test:high
+      displayName: "Run Playwright tests"
+      env: 
+        CI: true
+        ENV: $(ENVIRONMENT)
+      #  PLAYWRIGHT JUNIT OUTPUT NAME:
+
+
+    # - task: CmdLine@2
+    #   displayName: 'npm run build'
+    #   inputs:
+    #     script: npm run build
+
+
+    - task: PublishPipelineArtifact@1
+      displayName: "Publish Pipeline Artifact"
+      inputs:
+        targetPath: 'playwright-report'
+        publishLocation: 'pipeline'
+        artifact: playwright-report
+
+    - task: PublishTestResults@2
+      displayName: "Publish Test Result"
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: '**/test-results*.xml'
+        searchFolder: 'playwright-report'
+        mergeTestResults: true
+        failTaskOnFailedTests: true
+      condition: always()
+
+
+
+
+      
+
+    
+
+   
