@@ -9,8 +9,8 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
-variables:
-- group: SvitlanaVolkova_VG
+# variables:
+# - group: SvitlanaVolkova_VG
 
 jobs:
 - job: 'RunTests'
@@ -34,7 +34,7 @@ jobs:
       displayName: "Run another Playwright test"
       env: 
         CI: true
-        ENV: $(ENVIRONMENT)
+ #       ENV: $(ENVIRONMENT)
 
     - task: PublishPipelineArtifact@1
       displayName: "Publish Pipeline Artifact"
