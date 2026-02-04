@@ -12,7 +12,6 @@ pool:
 variables:
 - group: SvitlanaVolkova_VG
 
-#   displayName: 'Build' 
 jobs:
 - job: 'RunTests'
   displayName: 'Run all tests and publish results to the Tests tab'
@@ -29,19 +28,11 @@ jobs:
         script: npm ci
     - script: npx playwright install
       displayName: "Install Playwright"
-    - script: npm run test:high
+    - script: npm run test:main
       displayName: "Run Playwright tests"
       env: 
         CI: true
         ENV: $(ENVIRONMENT)
-      #  PLAYWRIGHT JUNIT OUTPUT NAME:
-
-
-    # - task: CmdLine@2
-    #   displayName: 'npm run build'
-    #   inputs:
-    #     script: npm run build
-
 
     - task: PublishPipelineArtifact@1
       displayName: "Publish Pipeline Artifact"
