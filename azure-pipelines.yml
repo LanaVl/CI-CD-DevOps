@@ -1,4 +1,10 @@
 # name: $(BuildName)_$(Date:yyyyMMdd)$(Rev:.r)
+parameters:
+  - name: testTag
+    type: string
+    default: 'npm run test:high'
+    values:
+      - npm run test:high
 
 trigger:
   branches:
@@ -28,6 +34,8 @@ jobs:
         script: npm ci
     - script: npx playwright install
       displayName: "Install Playwright"
+    - script: 
+        ${{parameters.testTag}}
 
     - script: npm run test:high
       displayName: 'Run another Playwright test'
