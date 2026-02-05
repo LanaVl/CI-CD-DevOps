@@ -12,8 +12,8 @@ trigger:
       - main
       - feature/*
   
-pool:
-  vmImage: ubuntu-latest
+# pool:
+#   vmImage: ubuntu-latest
 
 variables:
  - group: SvitlanaVolkova_VG
@@ -21,6 +21,8 @@ variables:
 jobs:
 - job: 'RunTests'
   displayName: 'Run all tests and publish results to the Tests tab'
+  pool:
+    name: SvitlanaVolkovaTestStar-CICD
   steps: 
     - task: NodeTool@0
       displayName: "Install Node"
