@@ -3,17 +3,14 @@ parameters:
   - name: testTag
     type: string
     default: 'npm run test:high'
-    values:
-      - npm run test:high
+        # values:
+        #   - npm run test:high
 
 trigger:
   branches:
     include:
       - main
       - feature/*
-  
-# pool:
-#   vmImage: ubuntu-latest
 
 variables:
  - group: SvitlanaVolkova_VG
@@ -36,11 +33,9 @@ jobs:
         script: npm ci
     - script: npx playwright install
       displayName: "Install Playwright"
-    - script: 
-        ${{parameters.testTag}}
-
-    - script: npm run test:high
+    - script: ${{parameters.testTag}}
       displayName: 'Run another Playwright test'
+             #   - script: npm run test:high
       env: 
         CI: true
         ENVIRONMENT: $(ENVIRONMENT)
