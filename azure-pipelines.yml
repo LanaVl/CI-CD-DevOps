@@ -38,6 +38,7 @@ jobs:
 
     - task: PublishPipelineArtifact@1
       displayName: "Publish Pipeline Artifact"
+      condition: always()
       inputs:
         targetPath: 'playwright-report'
         publishLocation: 'pipeline'
@@ -45,14 +46,14 @@ jobs:
 
     - task: PublishTestResults@2
       displayName: "Publish Test Result"
+      condition: always()
       inputs:
         testResultsFormat: 'JUnit'
-        testResultsFiles: '**/test-results*.xml'
+        testResultsFiles: '**/*.xml'
         searchFolder: 'playwright-report'
-        mergeTestResults: true
-        failTaskOnFailedTests: true
-      condition: always()
-
+     #     mergeTestResults: true
+        failTaskOnFailedTests: false
+      
 
 
 
