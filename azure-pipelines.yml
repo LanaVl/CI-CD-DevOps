@@ -40,7 +40,7 @@ jobs:
       displayName: "Publish Pipeline Artifact"
       condition: always()
       inputs:
-        targetPath: $(System.DefaultWorkingDirectory/playwright-report)
+        targetPath: playwright-report
         publishLocation: 'pipeline'
         artifact: playwright-report
 
