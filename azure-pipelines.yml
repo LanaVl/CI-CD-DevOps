@@ -31,7 +31,12 @@ jobs:
 
     - script: |
         echo "ENV=$ENV"
-        echo "ENVIRONMENT=${ENVIRONMENT}"
+        node -e "console.log(process.env.ENV)"
+      env:
+        ENV: $(ENVIRONMENT)
+    # - script: |
+    #     echo "ENV=$ENV"
+    #     echo "ENVIRONMENT=${ENVIRONMENT}"
       displayName: "Debug environment variables"
     - script: |
         printenv | sort
@@ -45,22 +50,22 @@ jobs:
         ENV: QA
         PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-report/test-results.xml'
 
-    - task: PublishPipelineArtifact@1
-      displayName: "Publish Pipeline Artifact"
-      inputs:
-        targetPath: 'playwright-report'
-        publishLocation: 'pipeline'
-        artifact: playwright-report
+    # - task: PublishPipelineArtifact@1
+    #   displayName: "Publish Pipeline Artifact"
+    #   inputs:
+    #     targetPath: 'playwright-report'
+    #     publishLocation: 'pipeline'
+    #     artifact: playwright-report
 
-    - task: PublishTestResults@2
-      displayName: "Publish Test Result"
-      inputs:
-        testResultsFormat: 'JUnit'
-        testResultsFiles: '**/test-results*.xml'
-        searchFolder: 'playwright-report'
-        mergeTestResults: true
-        failTaskOnFailedTests: true
-      condition: always()
+    # - task: PublishTestResults@2
+    #   displayName: "Publish Test Result"
+    #   inputs:
+    #     testResultsFormat: 'JUnit'
+    #     testResultsFiles: '**/test-results*.xml'
+    #     searchFolder: 'playwright-report'
+    #     mergeTestResults: true
+    #     failTaskOnFailedTests: true
+    #   condition: always()
 
 
 
