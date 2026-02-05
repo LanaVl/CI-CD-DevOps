@@ -32,12 +32,17 @@ jobs:
     - script: |
         echo "ENV=$ENV"
         echo "ENVIRONMENT=${ENVIRONMENT}"
+      displayName: "Debug environment variables"
+    - script: |
+        printenv | sort
+      displayName: "Print all env vars"
 
     - script: npm run test:high
       displayName: 'Run another Playwright test'
       env: 
         CI: true
-        ENV: $(ENVIRONMENT) 
+             #  ENV: $(ENVIRONMENT) 
+        ENV: QA
         PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-report/test-results.xml'
 
     - task: PublishPipelineArtifact@1
