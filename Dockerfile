@@ -13,7 +13,7 @@ RUN npm ci
 # Copy rest of the project
 COPY . .
 
-# Create directories for reports  
+# Create directories for reports (optional step)
 RUN mkdir -p /app/html-report /app/playwright-report
 
 # Run Playwright tests
