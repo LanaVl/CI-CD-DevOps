@@ -1,0 +1,69 @@
+# name: $(BuildName)_$(Date:yyyyMMdd)$(Rev:.r)
+parameters:
+  - name: testTag
+    type: string
+    default: 'npm run test:high'
+        # values:
+        #   - npm run test:high
+
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+
+variables:
+ - group: SvitlanaVolkova_VG
+
+jobs:
+- job: 'RunTests'
+  displayName: 'Run all tests and publish results to the Tests tab'
+  pool:
+    name: SvitlanaVolkovaTestStar-CICD
+  steps: 
+    - task: NodeTool@0
+      displayName: "Install Node"
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '18.x'
+
+    - task: CmdLine@2
+      displayName: 'Install dependencies'
+      inputs:
+        script: npm ci
+    - script: npx playwright install
+      displayName: "Install Playwright"
+    - script: ${{parameters.testTag}}
+      displayName: 'Run another Playwright test'
+             #   - script: npm run test:high
+      env: 
+        CI: true
+        ENVIRONMENT: $(ENVIRONMENT)
+        PLAYWRIGHT_JUNIT_OUTPUT_NAME: 'playwright-report/test-results.xml'
+
+    - task: PublishPipelineArtifact@1
+      displayName: "Publish Pipeline Artifact"
+      condition: always()
+      inputs:
+        targetPath: playwright-report
+        publishLocation: 'pipeline'
+        artifact: playwright-report
+
+    - task: PublishTestResults@2
+      displayName: "Publish Test Result"
+      condition: always()
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: '**/*.xml'
+        searchFolder: 'playwright-report'
+     #     mergeTestResults: true
+        failTaskOnFailedTests: false
+      
+
+
+
+      
+
+    
+
+   

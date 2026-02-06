@@ -10,7 +10,7 @@ export class EnvironmentValues {
   static getEnvironmentValues(environment: Environment = process.env.ENVIRONMENT as Environment): Readonly<Cfg[Environment]> {
     const env = this.envValues[environment];
     if (!env) {
-      throw new Error(`Invalid environment: ${environment}. Available environments: ${Object.values(this.envValues).join(', ')}`);
+      throw new Error(`Invalid environment: ${environment}. Available environments: ${Object.keys(this.envValues).join(', ')}`);
     }
     return Object.freeze(env);
   }
