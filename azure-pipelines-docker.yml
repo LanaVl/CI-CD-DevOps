@@ -17,10 +17,9 @@ steps:
     Dockerfile: Dockerfile
     repository: $(imageName)
     tags: latest
-
+    
 - script: |
-    mkdir -p $(Build.SourcesDirectory)/test-results
-    docker run --rm -e ENVIRONMENT=test -v $(Build.SourcesDirectory)/test-results:/app/test-results $(imageName):latest
+    docker run --rm -e ENVIRONMENT=test -v $(System.DefaultWorkingDirectory)/test-results:/app/html-report -v $(System.DefaultWorkingDirectory)/test-results:/app/playwright-report $(imageName):latest
   displayName: Run Playwright tests in Docker
 
 - task: PublishTestResults@2
