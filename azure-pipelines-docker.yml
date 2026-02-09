@@ -34,7 +34,7 @@ steps:
 
 - task: PublishPipelineArtifact@1
   inputs:
-    targetPath: $(Pipeline.Workspace)/test-results
+    targetPath: $(System.DefaultWorkingDirectory)/test-results
     publishLocation: 'pipeline'
     artifact: playwright-html-report
   condition: always()
