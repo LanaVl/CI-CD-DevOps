@@ -22,11 +22,19 @@ steps:
     mkdir -p $(Build.SourcesDirectory)/test-results
     docker run --rm -e ENVIRONMENT=test -v $(Build.SourcesDirectory)/test-results:/app/test-results $(imageName):latest
   displayName: Run Playwright tests in Docker
+
 - task: PublishTestResults@2
-  displayName: Publish Playwright test results
+  displayName: 'Publish Playwright test results'
   inputs:
     testResultsFormat: 'JUnit'
-    testResultsFiles: '**/test-results.xml'
-    searchFolder: '$(Build.SourcesDirectory)/test-results'
-    failTaskOnFailedTests: false
+    testResultsFiles: '$(System.DefaultWorkingDirectory)/test-results/test-results.xml'
+      # searchFolder: '$(Build.SourcesDirectory)/test-results'
+      # failTaskOnFailedTests: false
+  condition: always()
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: '$(Pipeline.Workspace)/test-results'
+    publishLocation: 'pipeline'
+    artifact: playwright-html-report
   condition: always()
