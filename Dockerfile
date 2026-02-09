@@ -1,5 +1,5 @@
 # 1. Base image
-FROM mcr.microsoft.com/playwright:v1.42.1-jammy
+FROM mcr.microsoft.com/playwright:v1.58.1-jammy
 
 # Set working directory
 WORKDIR /app
