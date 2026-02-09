@@ -22,7 +22,6 @@ steps:
     mkdir -p $(Build.SourcesDirectory)/test-results
     docker run --rm -e ENVIRONMENT=test -v $(Build.SourcesDirectory)/test-results:/app/test-results $(imageName):latest
   displayName: Run Playwright tests in Docker
-  condition: always()
 - task: PublishTestResults@2
   displayName: Publish Playwright test results
   inputs:
@@ -30,3 +29,4 @@ steps:
     testResultsFiles: '**/test-results.xml'
     searchFolder: '$(Build.SourcesDirectory)/test-results'
     failTaskOnFailedTests: false
+  condition: always()
