@@ -27,6 +27,12 @@ steps:
       $(imageName):latest
   displayName: Run Playwright tests in Docker
 
+- script: |
+    echo "Listing test-results folder:"
+    ls -R $(System.DefaultWorkingDirectory)/test-results
+  displayName: Debug test-results folder
+  condition: always()
+
 - task: PublishTestResults@2
   displayName: 'Publish Playwright test results'
   inputs:
