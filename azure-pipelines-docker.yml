@@ -10,6 +10,7 @@ variables:
 steps:
 - checkout: self
   displayName: Check out code
+
 - task: Docker@2
   displayName: Build Docker image
   inputs:
@@ -19,16 +20,20 @@ steps:
     tags: latest
     
 - script: |
-    docker run --rm -e ENVIRONMENT=test -v $(System.DefaultWorkingDirectory)/test-results:/app/html-report -v $(System.DefaultWorkingDirectory)/test-results:/app/playwright-report $(imageName):latest
+    mkdir -p $(System.DefaultWorkingDirectory)/test-results
+    docker run --rm \
+      -e ENVIRONMENT=test \
+      -v $(System.DefaultWorkingDirectory)/test-results:/app/playwright-report \
+      $(imageName):latest
   displayName: Run Playwright tests in Docker
 
 - task: PublishTestResults@2
   displayName: 'Publish Playwright test results'
   inputs:
     testResultsFormat: 'JUnit'
-    testResultsFiles: '$(System.DefaultWorkingDirectory)/test-results/test-results.xml'
-      # searchFolder: '$(Build.SourcesDirectory)/test-results'
-      # failTaskOnFailedTests: false
+    testResultsFiles: '**/*.xml'
+    searchFolder: '$(System.DefaultWorkingDirectory)/test-results'
+    failTaskOnFailedTests: false
   condition: always()
 
 - task: PublishPipelineArtifact@1
