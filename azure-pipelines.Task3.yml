@@ -1,10 +1,8 @@
-# name: $(BuildName)_$(Date:yyyyMMdd)$(Rev:.r)
+name: $(BuildName)_$(Date:yyyyMMdd)$(Rev:.r)
 parameters:
   - name: testTag
     type: string
     default: 'npm run test:high'
-        # values:
-        #   - npm run test:high
 
 trigger:
   branches:
@@ -31,11 +29,10 @@ jobs:
       displayName: 'Install dependencies'
       inputs:
         script: npm ci
-    - script: npx playwright install
+    - script: npx playwright install --with-deps
       displayName: "Install Playwright"
     - script: ${{parameters.testTag}}
-      displayName: 'Run another Playwright test'
-             #   - script: npm run test:high
+      displayName: 'Run Playwright test'
       env: 
         CI: true
         ENVIRONMENT: $(ENVIRONMENT)
@@ -54,9 +51,8 @@ jobs:
       condition: always()
       inputs:
         testResultsFormat: 'JUnit'
-        testResultsFiles: '**/*.xml'
-        searchFolder: 'playwright-report'
-     #     mergeTestResults: true
+        testResultsFiles: 'test-results.xml'       
+        searchFolder:  $(System.DefaultWorkingDirectory)        #'playwright-report'
         failTaskOnFailedTests: false
       
 
